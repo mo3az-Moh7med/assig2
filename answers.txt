@@ -1,0 +1,27 @@
+CSE233 - Lab 5: Process Management, Linker, and Loader
+
+=== 1. Lab 5 Exercises Explanation ===
+
+Exercise 1 (process_creation.c - Using fork()):
+Calls fork() to create a new child process. The child receives pid == 0 and prints its own PID via getpid(), while the parent receives a positive child PID (pid > 0) and prints its own PID. If fork() fails, it returns a negative value.
+
+Exercise 2 (Starting Processes in the Background):
+Runs `sleep 300 &` in the background so the shell prompt remains free immediately, and uses `jobs` to display background jobs associated with the current shell session.
+
+Exercise 3 (Stopping Processes):
+Uses `ps aux | grep sleep` to locate the PID of the sleep process, terminates it with `kill <PID>`, and re-runs `ps aux | grep sleep` to verify it is no longer running.
+
+Exercise 4 (Pausing and Resuming a Process):
+Sends SIGSTOP (`kill -STOP <PID>`) to pause/suspend execution of a running process, and SIGCONT (`kill -CONT <PID>`) to resume it.
+
+Exercise 5 (file1.c & file2.c - Role of the Linker):
+`file1.c` defines the `hello()` function, while `file2.c` declares `hello()` and calls it inside `main()`. When compiled and linked together (`gcc file1.c file2.c -o output_program`), the linker resolves the call to `hello()` in `file2.c` to its definition in `file1.c` and combines them into one executable. Modifying and recompiling a file updates the corresponding object code and relinks the executable.
+
+Exercise 6 (simple_program.c - Role of the Loader):
+Compiles a simple C program using `printf()` and inspects its shared library dependencies with `ldd simple_program` (note: written as `Idd` in the lab handout). The loader loads the executable and required shared libraries (such as glibc / `libc.so.6`) into memory at runtime and transfers control to start execution.
+
+=== 2. Job of the Linker ===
+The linker takes object files (*.o) produced by the compiler/translator and required libraries (such as standard C libraries), resolves symbol/function references across files, arranges memory sections (.text, .data, .bss), and combines them into a single executable file.
+
+=== 3. Job of the Loader ===
+The loader operates at program startup/execution time: it reads the executable file, allocates memory space in RAM, loads code/data segments and dynamic libraries into memory, sets up the stack and runtime environment, and jumps to the entry point so the program can run.
